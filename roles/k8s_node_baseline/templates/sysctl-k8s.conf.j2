@@ -1,0 +1,7 @@
+# Managed by Ansible - DO NOT EDIT MANUALLY
+# Role: k8s_node_baseline
+# Any manual changes will be overwritten on next Ansible run
+
+{% for param, value in sysctl_params.items() %}
+{{ param }} = {{ value }}
+{% endfor %}

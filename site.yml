@@ -1,0 +1,8 @@
+---
+- name: Apply k8s node baseline to all Kubernetes nodes
+  hosts: all
+  become: true
+  gather_facts: true
+
+  roles:
+    - k8s_node_baseline

@@ -1,0 +1,10 @@
+---
+# k8s_node_baseline role vars
+# These are role-internal constants - not intended to be overridden
+
+# Kernel modules required by Kubernetes
+# overlay: required by container runtimes for layered filesystems
+# br_netfilter: required to enable bridge netfilter (sysctl params above)
+k8s_kernel_modules:
+  - overlay
+  - br_netfilter

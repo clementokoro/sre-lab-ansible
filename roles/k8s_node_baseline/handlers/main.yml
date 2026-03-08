@@ -1,0 +1,10 @@
+---
+- name: reload sysctl
+  ansible.builtin.command: sysctl --system
+  listen: "reload sysctl"
+
+- name: restart chronyd
+  ansible.builtin.service:
+    name: chronyd
+    state: restarted
+  listen: "restart chronyd"
