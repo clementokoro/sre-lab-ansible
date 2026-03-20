@@ -52,3 +52,13 @@
     name: chronyd
     state: started
     enabled: true
+- name: Set SELinux fcontext for /var/log/pods — allow container_file_t (promtail fix)
+  community.general.sefcontext:
+    target: '/var/log/pods(/.*)?'
+    setype: container_file_t
+    state: present
+  register: selinux_fcontext
+
+- name: Apply SELinux fcontext to /var/log/pods
+  ansible.builtin.command: restorecon -R /var/log/pods
+  when: selinux_fcontext.changed
